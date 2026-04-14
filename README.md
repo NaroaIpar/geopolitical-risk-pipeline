@@ -7,20 +7,23 @@ This project is an AI-powered pipeline designed to ingest bulk news articles, fi
 
 ### Prerequisites
 - Python 3.10+
-- OpenAI Python SDK (`pip install openai`)
-- Pydantic (`pip install pydantic`)
+- Install required packages using the provided requirements file:
+  ```bash
+  pip install -r requirements.txt
+  ```
 
 ### Configuration
-Ensure your OpenAI API key is set in the `config.py` file:
-```python
-OPENAI_API_KEY = "sk-your-api-key-here"
-```
+Ensure your OpenAI API key is securely set. Create a `.env` file in the root directory of the project and add your key:
+  ```text
+  OPENAI_API_KEY=sk-your-api-key-here
+  ```
+*(Note: The system uses `python-dotenv` to securely load this key at runtime, preventing credential leakage in version control).*
 
 ### Execution
 Run the pipeline via the command line interface:
-```bash
-python main.py --input data/newsdata_oil.csv --output outputs/result.csv
-```
+  ```bash
+  python main.py --input data/newsdata_oil.csv --output outputs/result.csv
+  ```
 
 ---
 
